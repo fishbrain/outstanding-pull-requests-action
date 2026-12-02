@@ -1,6 +1,6 @@
 {
   "name": "outstanding-pull-requests-action",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "private": true,
   "description": "Send a Slack message when too many pull requests are merged into one branch but not yet into another.",
   "type": "module",
