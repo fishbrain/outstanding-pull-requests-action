@@ -8,8 +8,8 @@ It counts merged pull requests in `BASE...HEAD`: merge commits titled `Merge pul
 
 | Input                  | Required | Default                  | Description                                                                                                                                   |
 | ---------------------- | -------- | ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| `slackToken`           | Yes      |                          | A Slack bot token that can post to `slackChannel`.                                                                                            |
-| `slackChannel`         | Yes      |                          | The channel to post to, for example `#releases` or a channel ID.                                                                              |
+| `slackToken`           | Yes      |                          | A Slack bot token that can post to every channel in `slackChannel`.                                                                           |
+| `slackChannel`         | Yes      |                          | The channel or channels to post to, by name (`#releases`) or ID. See [Posting to several channels](#posting-to-several-channels).             |
 | `basehead`             | No       | `main...develop`         | The branches to compare, as `BASE...HEAD`.                                                                                                    |
 | `pullRequestThreshold` | No       | `5`                      | Post when **at least** this many pull requests are outstanding. Must be a positive integer.                                                   |
 | `commitThreshold`      | No       |                          | Deprecated alias for `pullRequestThreshold`, with the same **at least** rule. Despite the name, it always counted pull requests, not commits. |
@@ -35,6 +35,24 @@ jobs:
           basehead: main...develop
           pullRequestThreshold: 10
 ```
+
+## Posting to several channels
+
+Action inputs are always strings, so YAML lists (`slackChannel: ['#a', '#b']`) are rejected by GitHub. Pass several channels in one string instead:
+
+```yml
+slackChannel: '#releases, #rutilus-chat'
+```
+
+```yml
+slackChannel: |
+  ${{ secrets.OUTSTANDING_PRS_SLACK_CHANNEL }}
+  #rutilus-chat
+```
+
+Channels are split on commas, whitespace and newlines. Duplicates post once, ignoring case and a leading `#`, so `#releases` and `Releases` are one channel. A channel given once by name and once by ID still gets two messages.
+
+Every channel is tried even if one fails. The step fails afterwards if any post failed, naming each failed channel.
 
 ## Developing
 

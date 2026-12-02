@@ -3,10 +3,10 @@ description: 'Send a Slack message when too many pull requests are merged into o
 author: 'Luke Hansford <@lhansford>'
 inputs:
   slackToken:
-    description: 'A Slack bot token that can post to slackChannel.'
+    description: 'A Slack bot token that can post to every channel in slackChannel.'
     required: true
   slackChannel:
-    description: 'The Slack channel to post to, for example "#releases" or a channel ID.'
+    description: 'The Slack channel or channels to post to, by name ("#releases") or ID. Separate several with commas, whitespace or newlines. Duplicates post once.'
     required: true
   basehead:
     description: 'The branches to compare, as "BASE...HEAD". Pull requests in HEAD but not in BASE count as outstanding.'
