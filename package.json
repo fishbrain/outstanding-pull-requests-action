@@ -36,7 +36,7 @@
   "devDependencies": {
     "@fishbrain/eslint-config-base": "6.3.7",
     "@types/node": "26.6.12",
-    "@vercel/ncc": "0.45.0",
+    "@vercel/ncc": "0.45.1",
     "typescript": "5.9.3"
   }
 }
